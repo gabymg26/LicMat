@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"  xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+        <meta charset="UTF-8">
+        <title>Unidad No. 1: Precálculo</title>
+        <link rel="shortcut icon" href="/Images/Usco.svg">
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+        <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.min.js"></script>
+</head>
+<body style="font-family: Poppins, sans-serif; font-weight: 300; font-style: normal;">
+
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-dark" style="background-color: #EDEFF0">
+            <div class="container">
+                <a class="navbar-brand" th:href="@{/student/panelPrincipal}">
+                    <img src="/Images/Usco.svg" alt="Imagen de la Usco">
+                </a>
+
+                <p class="nav-item text-dark">
+                    Bienvenid@, <span sec:authentication="principal.username" class="d-flex align-items-center"></span>
+                </p>
+
+                <button class="navbar-toggler" type="button" data-toggle="collapse"
+                        data-target="#navbarSupportedContent"
+                        aria-controls="navbarSupportedContent" aria-expanded="false"
+                        aria-label="Toggle-navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                    <ul class="navbar-nav ms-auto d-flex align-items-end">
+                        <li class="nav-item"><a class="nav-link text-dark" th:href="@{/student/panelPrincipal}">
+                            <img src="/Images/Home.svg" alt="Imagen Página Principal" style="width: 32px">
+                        </a></li>
+                        <li class="nav-item"><a class="nav-link" sec:authorize="isAuthenticated()" th:href="@{/logout}">
+                            <img src="/Images/Logout.svg" alt="Imagen Cerrar Sesión" style="width: 45px">
+                        </a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="container text-center mt-5">
+        <h4 class="text-center mt-4"><b>Unidad 1: Precálculo</b></h4>
+        <h5 class="text-right mt-4"><i>Elemento teóricos</i></h5>
+    </div>
+
+    <style>
+        .scrollspy-tematicas{
+            position: relative;
+            height: 400px; /* Altura fija para el contenedor de Scrollspy */
+            overflow-y: auto; /* Habilita el scroll vertical */
+            scroll-behavior: smooth; /* Desplazamiento suave */
+        }
+    </style>
+
+    <!-- Teoría -->
+    <div class="container mt-5">
+        <div class="row justify-content-center"> <!-- Centra la fila -->
+            <div class="col-4">
+                <!-- Barra de navegación para Scrollspy -->
+                <nav id="navbar-example3" class="h-100 flex-column align-items-stretch pe-4 border-end">
+                    <nav class="nav nav-pills flex-column">
+                        <a class="nav-link" href="#item-1">Aritmética</a>
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link ms-3 my-1" href="#item-1-1">Item 1-1</a>
+                            <a class="nav-link ms-3 my-1" href="#item-1-2">Item 1-2</a>
+                        </nav>
+                        <a class="nav-link" href="#item-2">Funciones</a>
+                        <a class="nav-link" href="#item-3">Factorización</a>
+                        <nav class="nav nav-pills flex-column">
+                            <a class="nav-link ms-3 my-1" href="#item-3-1">Item 3-1</a>
+                            <a class="nav-link ms-3 my-1" href="#item-3-2">Item 3-2</a>
+                        </nav>
+                    </nav>
+                </nav>
+            </div>
+
+            <div class="col-8">
+                <!-- Contenedor de Scrollspy -->
+                <div data-bs-spy="scroll" data-bs-target="#navbar-example3" data-bs-smooth-scroll="true" class="scrollspy-tematicas" tabindex="0">
+                    <div id="item-1">
+                        <h4>Sucesiones (Lima) 2017 </h4>
+                        <p>Desde un punto de vista intuitivo, una sucesión de puntos en la recta real se escribe como (x1 ¸x2, x3,… xn , …), para formalizar estos conceptos, veamos el siguiente resultado.</p>
+                        <p><b>Teorema 1:</b> Sean x, a elementos de un cuerpo ordenado k. las siguientes afirmaciones son equivalentes:</p>
+                        <p><b>i)</b>-a≤ x ≤a</p>
+                        <p><b>ii)</b>x ≤ a y x ≤ a</p>
+                        <p><b>iii)</b>|x|≤a</p>
+                    </div>
+                    <div id="item-1-1">
+                        <h5>Definición 1</h5>
+                        <p>Una sucesión de números reales es una función x:N → R, definida en el conjunto de los naturales N: {1,2,3,…,n,…} y tomando valores en el conjunto R de números reales. El valor X(n), para todo n∈N, su imagen X(n)= Xn es llamado el termino n-ésimo de la sucesión. Se escribe (x1 ¸x2, x3,… xn , …) o también ├ (x_n )┤|_(n∈N)  o simplemente (x_n ) para indicar la sucesión X. </p>
+                        <p>No se debe confundir la sucesión x con el conjunto X(N) de sus términos, para este conjunto usaremos la notación X(N)= {x1 ¸x2, x3,… xn , …}</p>
+                        <p><i>Ejemplo:</i>x_n=aϵR para todo n ϵ N</p>
+                    </div>
+                    <div id="item-1-2">
+                        <h5>Item 1-2</h5>
+                        <p>Contenido del Item 1-2...</p>
+                    </div>
+                    <div id="item-2">
+                        <h4>Funciones</h4>
+                        <p>Contenido del Item 2...</p>
+                    </div>
+                    <div id="item-3">
+                        <h4>Factorización</h4>
+                        <p>Contenido del Item 3...</p>
+                    </div>
+                    <div id="item-3-1">
+                        <h5>Item 3-1</h5>
+                        <p>Contenido del Item 3-1...</p>
+                    </div>
+                    <div id="item-3-2">
+                        <h5>Item 3-2</h5>
+                        <p>Contenido del Item 3-2...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Inicializar Scrollspy
+        const scrollSpy = new bootstrap.ScrollSpy(document.body, {
+            target: '#navbar-example3'
+        });
+    </script>
+
+    <!-- Ejercicios -->
+    <script src="/Scripts/ejercicios.js"></script>
+    <div class="container text-center mt-5">
+        <h5 class="text-center mt-4"><i>Ejercicios</i></h5>
+    </div>
+
+    <div class="container mt-5">
+        <div class="accordion accordion-flush" id="accordionFlushExample">
+            <!-- Ejercicio No.1 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingOne">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseOne" aria-expanded="false" aria-controls="flush-collapseOne">
+                        Ejercicio No. 1
+                    </button>
+                </h2>
+                <div id="flush-collapseOne" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <p>Con la siguiente sucesión escriba los primeros cinco (5) términos:</p>
+                        <div class="text-center">
+                            <img src="/Images/ex1.png" alt="Ejercicio No.1" class="img-fluid my-3">
+                        </div>
+                        <form id="formEjercicio1">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio1" id="ejercicio1-opcion1" value="opcion1">
+                                <label class="form-check-label" for="ejercicio1-opcion1">{2,6,7,5,1}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio1" id="ejercicio1-opcion2" value="opcion2">
+                                <label class="form-check-label" for="ejercicio1-opcion2">{1,3,6,10,15}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio1" id="ejercicio1-opcion3" value="opcion3">
+                                <label class="form-check-label" for="ejercicio1-opcion3">{2,5,7,9,12}</label>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button type="submit" class="btn btn-success">Enviar</button>
+                            </div>
+                        </form>
+                        <div id="resultadoEjercicio1" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio No.2 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingTwo">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseTwo" aria-expanded="false" aria-controls="flush-collapseTwo">
+                        Ejercicio No. 2
+                    </button>
+                </h2>
+                <div id="flush-collapseTwo" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <p>Con la siguiente sucesión escriba los primeros cinco (5) términos:</p>
+                        <div class="text-center">
+                            <img src="/Images/ex2.png" alt="Ejercicio No.2" class="img-fluid my-3">
+                        </div>
+                        <form id="formEjercicio2">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio2" id="ejercicio2-opcion1" value="opcion1">
+                                <label class="form-check-label" for="ejercicio2-opcion1">{1, 3/4, 5/9, 7/16, 9/25}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio2" id="ejercicio2-opcion2" value="opcion2">
+                                <label class="form-check-label" for="ejercicio2-opcion2">{1, 3/2, 6/3, 10/6, 15/9}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio2" id="ejercicio2-opcion3" value="opcion3">
+                                <label class="form-check-label" for="ejercicio2-opcion3">{2/4, 4, 5/9, 7/12, 10/22}</label>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button type="submit" class="btn btn-success">Enviar</button>
+                            </div>
+                        </form>
+                        <div id="resultadoEjercicio2" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejercicio No.3 -->
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="flush-headingThree">
+                    <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#flush-collapseThree" aria-expanded="false" aria-controls="flush-collapseThree">
+                        Ejercicio No. 3
+                    </button>
+                </h2>
+                <div id="flush-collapseThree" class="accordion-collapse collapse" aria-labelledby="flush-headingOne" data-bs-parent="#accordionFlushExample">
+                    <div class="accordion-body">
+                        <p>Con la siguiente sucesión escriba los primeros cinco (5) términos:</p>
+                        <div class="text-center">
+                            <img src="/Images/ex3.png" alt="Ejercicio No.2" class="img-fluid my-3">
+                        </div>
+                        <form id="formEjercicio3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio3" id="ejercicio3-opcion1" value="opcion1">
+                                <label class="form-check-label" for="ejercicio3-opcion1">{-2, 4/7, 6/9, 9/13, -12/25}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio3" id="ejercicio3-opcion2" value="opcion2">
+                                <label class="form-check-label" for="ejercicio3-opcion2">{4/5, -2/6, 1/8, 3/4, -9/4}</label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="ejercicio3" id="ejercicio3-opcion3" value="opcion3">
+                                <label class="form-check-label" for="ejercicio3-opcion3">{-1/2, 2/3, -3/4, 4/5, -5/6}</label>
+                            </div>
+                            <div class="d-grid gap-2 mt-3">
+                                <button type="submit" class="btn btn-success">Enviar</button>
+                            </div>
+                        </form>
+                        <div id="resultadoEjercicio3" class="mt-3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Aplicaciones -->
+    <div class="container text-center mt-5">
+        <h5 class="text-center mt-4"><i>Aplicaciones</i></h5>
+    </div>
+
+    <!-- Evaluación -->
+    <div class="container text-center mt-5">
+        <h5 class="text-center mt-4"><i>Evaluación</i></h5>
+    </div>
+
+    <div class="container justify-content-center mt-5">
+        <!-- Pregunta 1 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Pregunta 1</h5>
+                <p class="card-text">¿Cuál es la capital de Francia?</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta1" id="pregunta1-opcion1" value="opcion1">
+                    <label class="form-check-label" for="pregunta1-opcion1">París</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta1" id="pregunta1-opcion2" value="opcion2">
+                    <label class="form-check-label" for="pregunta1-opcion2">Madrid</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta1" id="pregunta1-opcion3" value="opcion3">
+                    <label class="form-check-label" for="pregunta1-opcion3">Berlín</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pregunta 2 -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <h5 class="card-title">Pregunta 2</h5>
+                <p class="card-text">¿Cuál es el planeta más cercano al Sol?</p>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta2" id="pregunta2-opcion1" value="opcion1">
+                    <label class="form-check-label" for="pregunta2-opcion1">Tierra</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta2" id="pregunta2-opcion2" value="opcion2">
+                    <label class="form-check-label" for="pregunta2-opcion2">Marte</label>
+                </div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" name="pregunta2" id="pregunta2-opcion3" value="opcion3">
+                    <label class="form-check-label" for="pregunta2-opcion3">Mercurio</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- Botones de navegación -->
+        <div class="d-flex justify-content-between">
+            <button type="button" class="btn btn-secondary">Anterior</button>
+            <!-- Botón para abrir el modal -->
+            <button type="button" class="btn btn-success" data-bs-toggle="modal" data-bs-target="#modalEnviarExamen">Enviar examen</button>
+            <button type="button" class="btn btn-primary">Siguiente</button>
+        </div>
+
+        <!-- Modal para enviar el examen -->
+        <div class="modal fade" id="modalEnviarExamen" tabindex="-1" aria-labelledby="modalEnviarExamenLabel" aria-hidden="true">
+            <div class="modal-dialog">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title" id="modalEnviarExamenLabel">Enviar examen</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                    </div>
+                    <div class="modal-body">
+                        ¿Estás seguro de que quieres enviar el examen?
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                        <button type="button" class="btn btn-primary">Enviar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container mt-4 d-flex justify-content-center">
+        <a type="button" class="btn btn-secondary" data-bs-target="#modalEnviarEvaluacion" href="panel.html">
+            Finalizar unidad
+        </a>
+    </div>
+</body>
+</html>
